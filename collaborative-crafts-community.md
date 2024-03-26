@@ -80,6 +80,15 @@ the provided code offers a secure, flexible, and maintainable approach to authen
 
 
 and we been carefull to seperate the application code into multi folders according to the characteristics  ao it will be easier to maintain and more flixable  .
+
+
+
+
+
+
+
+
+
 ![image](https://github.com/dianaqwariq/ASW/assets/138616878/5b347956-5822-4b43-a263-922fecc17ae0)
 
 
