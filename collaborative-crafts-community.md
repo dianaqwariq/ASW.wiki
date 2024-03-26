@@ -24,31 +24,31 @@ He can do all the features mentioned before  besides these features  (/adduser  
 
 
 how we handle if a non registed user is trying to access one of our functions:
-`//auth.js in models`
-`const jwt = require('jsonwebtoken');`
-`require('dotenv').config();`
+``//auth.js in models``
+``const jwt = require('jsonwebtoken');``
+``require('dotenv').config();``
 
-`const authenticateTokenHandler = (req, res, next) => {`
-    `const authHeader = req.headers.authorization;`
+``const authenticateTokenHandler = (req, res, next) => {``
+    ``const authHeader = req.headers.authorization;``
 
-    `if (authHeader) {`
-        `const token = authHeader.split(' ')[1];`
-        `jwt.verify(token, process.env.SECRET_KEY || 'fallbackSecret', (err, user) => {`
-            `if (err) {`
-                `console.error(err);`
-                `return res.sendStatus(403);`
-            `}`
-            `req.user = user;`
-            `next();`
-        `});`
-    `} else {`
-        `res.sendStatus(401);`
-    `}`
-`};`
+    ``if (authHeader) {``
+        ``const token = authHeader.split(' ')[1];``
+        ``jwt.verify(token, process.env.SECRET_KEY || 'fallbackSecret', (err, user) => {``
+            ``if (err) {``
+                ``console.error(err);``
+                ``return res.sendStatus(403);``
+            ``}``
+            ``req.user = user;``
+            ``next();``
+        ``});``
+    ``} else {``
+        ``res.sendStatus(401);``
+    ``}``
+``};``
 
-`const generateToken = (user) => {`
-    `return jwt.sign(user, process.env.SECRET_KEY || 'fallbackSecret', { expiresIn: '24h' });`
-`};` `};`
+``const generateToken = (user) => {``
+``return jwt.sign(user, process.env.SECRET_KEY || 'fallbackSecret', { expiresIn: '24h' });``
+``};` `};``
 the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.     
 
  we used the auth Middleware so we can give premissions to admin and prevent the user from accessing some features
@@ -56,26 +56,27 @@ the provided code offers a secure, flexible, and maintainable approach to authen
 
 
                                                                                                                       and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
-const updateTaskStatus = (req, res) => {
-    const { taskId, newStatus } = req.body;
-    const userEmail = req.user.email; // Get the email from the decoded token
-    console.log('User Email:', userEmail); // Debugging log
 
-    const updateQuery = 'UPDATE tasks SET status = ? WHERE task_id = ? AND assigned_to = (SELECT id FROM users WHERE email = ?)';
-    db.query(updateQuery, [newStatus, taskId, userEmail], (err, result) => {
-        if (err) {
-            console.error('Error updating task status:', err);
-            res.status(500).json({ error: 'Failed to update task status' });
-            return;
-        }
-        if (result.affectedRows === 0) {
-            console.log('No rows affected. Task not updated.');
-            res.status(404).json({ error: 'Task not found or you are not authorized to update this task' });
-            return;
-        }
-        res.json({ message: 'Task status updated successfully' });
-    });
-};
+`const updateTaskStatus = (req, res) => {`
+    `const { taskId, newStatus } = req.body;`
+    `const userEmail = req.user.email; // Get the email from the decoded token`
+    `console.log('User Email:', userEmail); // Debugging log`
+
+    `const updateQuery = 'UPDATE tasks SET status = ? WHERE task_id = ? AND assigned_to = (SELECT id FROM users WHERE email = ?)';`
+    `db.query(updateQuery, [newStatus, taskId, userEmail], (err, result) => {`
+        `if (err) {`
+            `console.error('Error updating task status:', err);`
+            `res.status(500).json({ error: 'Failed to update task status' });`
+            `return;`
+        `}`
+        `if (result.affectedRows === 0) {`
+            `console.log('No rows affected. Task not updated.');`
+            `res.status(404).json({ error: 'Task not found or you are not authorized to update this task' });`
+            `return;`
+        `}`
+        `res.json({ message: 'Task status updated successfully' });`
+    `});`
+`};`
 
 
 and we been carefull to seperate the application code into multi folders according to the characteristics  ao it will be easier to maintain and more flixable  .
