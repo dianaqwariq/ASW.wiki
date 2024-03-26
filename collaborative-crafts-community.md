@@ -1,0 +1,22 @@
+ ### ## # we have 7 main features in our project : ** user API's** , **admin API's**, **projects functions** ,** chat API's**, **task API's** ,**feedback**, **pictures **, **tempreture ( as external API)**
+
+
+
+
+        ## We limited the access according to the role ( admin or user) : 
+If the role is user then he is able to reach this premissions:   
+/profile functions( /login and /register)
+ and all the project functions: includes get all project and manage the feedback (display or add or delete or update),and search for projects by the skills or complexity ( group size) . 
+
+Also he can take a look  on the picture and materials of the finished projects therefore, he will have enough details about  the project and give a rate to the projects.
+
+In addition  the project owner can assigne tasks to his team or group, and only the user whom the task was assigned can update the task status from pending to in progress or denied or completed .
+As well the users can connect with each others by sending  and receiving messages . 
+
+if the admin logged in:
+He can do all the features mentioned before  besides these features  (/adduser  /deleteusers and /updateuser ) 
+
+**the temperature:**
+ [the website we used for the external API](https://openweathermap.org/) , we enter the city name in vs code as an input  and we get the temperature on the postman as an output
+
+**important note:** to have access to any of these features you have to sign in first the enter the authontication code .
