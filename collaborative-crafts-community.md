@@ -48,7 +48,7 @@ how we handle if a non registed user is trying to access one of our functions:
 
 `const generateToken = (user) => {`
     `return jwt.sign(user, process.env.SECRET_KEY || 'fallbackSecret', { expiresIn: '24h' });`
-`};`
-
-`};`
-the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.
+`};` `};`
+the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.    
+![image](https://github.com/dianaqwariq/ASW/assets/138616878/f1b81981-4509-481e-b5d5-442cdc544508)
+ we used the auth Middleware so we can give premissions to 
