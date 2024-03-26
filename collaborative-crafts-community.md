@@ -55,7 +55,7 @@ the provided code offers a secure, flexible, and maintainable approach to authen
 ![image](https://github.com/dianaqwariq/ASW/assets/138616878/f1b81981-4509-481e-b5d5-442cdc544508)
 
 
-and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
+                                                                                                                      and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
 const updateTaskStatus = (req, res) => {
     const { taskId, newStatus } = req.body;
     const userEmail = req.user.email; // Get the email from the decoded token
@@ -88,13 +88,23 @@ and we been carefull to seperate the application code into multi folders accordi
 Dependents used in this project
 
 "axios": [Axios](https://www.npmjs.com/package/axios)
+
 "bcrypt": [Bcrypt](https://www.npmjs.com/package/bcrypt)
+
 "dotenv": [Dotenv](https://www.npmjs.com/package/dotenv)
+
 "express": [Express](https://www.npmjs.com/package/express)
+
 "jsonwebtoken": [JSON Web Token](https://www.npmjs.com/package/jsonwebtoken)
+
 "mysql": [MySQL](https://www.npmjs.com/package/mysql)
+
 "nodemon": [Nodemon](https://www.npmjs.com/package/nodemon)
+
 "npx": [NPM Exec](https://www.npmjs.com/package/npx)
+
 "path": [Path](https://www.npmjs.com/package/path)
+
 "multer":[multer](https://www.npmjs.com/package/multer)
+
 "promise-mysql": [Promise MySQL](https://www.npmjs.com/package/promise-mysql)
