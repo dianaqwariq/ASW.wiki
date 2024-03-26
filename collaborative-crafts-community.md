@@ -49,6 +49,52 @@ how we handle if a non registed user is trying to access one of our functions:
 `const generateToken = (user) => {`
     `return jwt.sign(user, process.env.SECRET_KEY || 'fallbackSecret', { expiresIn: '24h' });`
 `};` `};`
-the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.    
+the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.     
+
+ we used the auth Middleware so we can give premissions to admin and prevent the user from accessing some features
 ![image](https://github.com/dianaqwariq/ASW/assets/138616878/f1b81981-4509-481e-b5d5-442cdc544508)
- we used the auth Middleware so we can give premissions to 
+
+
+and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
+const updateTaskStatus = (req, res) => {
+    const { taskId, newStatus } = req.body;
+    const userEmail = req.user.email; // Get the email from the decoded token
+    console.log('User Email:', userEmail); // Debugging log
+
+    const updateQuery = 'UPDATE tasks SET status = ? WHERE task_id = ? AND assigned_to = (SELECT id FROM users WHERE email = ?)';
+    db.query(updateQuery, [newStatus, taskId, userEmail], (err, result) => {
+        if (err) {
+            console.error('Error updating task status:', err);
+            res.status(500).json({ error: 'Failed to update task status' });
+            return;
+        }
+        if (result.affectedRows === 0) {
+            console.log('No rows affected. Task not updated.');
+            res.status(404).json({ error: 'Task not found or you are not authorized to update this task' });
+            return;
+        }
+        res.json({ message: 'Task status updated successfully' });
+    });
+};
+
+
+and we been carefull to seperate the application code into multi folders according to the characteristics  ao it will be easier to maintain and more flixable  .
+![image](https://github.com/dianaqwariq/ASW/assets/138616878/5b347956-5822-4b43-a263-922fecc17ae0)
+**we used layerd and restful API**
+
+
+
+
+Dependents used in this project
+
+"axios": [Axios](https://www.npmjs.com/package/axios)
+"bcrypt": [Bcrypt](https://www.npmjs.com/package/bcrypt)
+"dotenv": [Dotenv](https://www.npmjs.com/package/dotenv)
+"express": [Express](https://www.npmjs.com/package/express)
+"jsonwebtoken": [JSON Web Token](https://www.npmjs.com/package/jsonwebtoken)
+"mysql": [MySQL](https://www.npmjs.com/package/mysql)
+"nodemon": [Nodemon](https://www.npmjs.com/package/nodemon)
+"npx": [NPM Exec](https://www.npmjs.com/package/npx)
+"path": [Path](https://www.npmjs.com/package/path)
+"multer":[multer](https://www.npmjs.com/package/multer)
+"promise-mysql": [Promise MySQL](https://www.npmjs.com/package/promise-mysql)
