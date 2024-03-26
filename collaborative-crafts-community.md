@@ -24,7 +24,10 @@ He can do all the features mentioned before  besides these features  (/adduser  
 
 
 how we handle if a non registed user is trying to access one of our functions:
+
+
 ``//auth.js in models``
+
 ``const jwt = require('jsonwebtoken');``
 ``require('dotenv').config();``
 
@@ -49,6 +52,9 @@ how we handle if a non registed user is trying to access one of our functions:
 ``const generateToken = (user) => {``
 ``return jwt.sign(user, process.env.SECRET_KEY || 'fallbackSecret', { expiresIn: '24h' });``
 ``};` `};``
+
+
+
 the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.     
 
  we used the auth Middleware so we can give premissions to admin and prevent the user from accessing some features
