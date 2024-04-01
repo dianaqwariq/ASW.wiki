@@ -57,11 +57,35 @@ how we handle if a non registed user is trying to access one of our functions:
 
 the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.     
 
- we used the auth Middleware so we can give premissions to admin and prevent the user from accessing some features
-![image](https://github.com/dianaqwariq/ASW/assets/138616878/f1b81981-4509-481e-b5d5-442cdc544508)
+**we used the roles . just the admin can delete or update the user . **
+static async updateuser(req, res) {
+        const { id } = req.params;
+        const { name, email, password, city, location, phone, gender } = req.body;
+        const user = req.user; 
+    
+        if (!user || (user.role !== 'admin' && user.id !== id)) {
+            return res.status(403).send("You do not have permission to update this user.");
+        }
+    
+        try {
+            if (user.role === 'admin' || user.id === id) {
+                const result = await userModel.updateUserById(id, name, email, password, city, location, phone, gender);
+                if (result) {
+                    return res.send("User updated successfully");
+                } else {
+                    return res.status(404).send("User not found or failed to update user");
+                }
+            } else {
+                return res.status(403).send("You do not have permission to update this user.");
+            }
+        } catch (error) {
+            console.error("Error updating user:", error);
+            return res.status(500).send("Internal server error");
+        }
+    }
 
 
-                                                                                                                      and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
+ and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
 
 `const updateTaskStatus = (req, res) => {`
     `const { taskId, newStatus } = req.body;`
