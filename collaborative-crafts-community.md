@@ -13,7 +13,7 @@ Also he can take a look  on the picture and materials of the finished projects t
 In addition  the project owner can assigne tasks to his team or group, and only the user whom the task was assigned can update the task status from pending to in progress or denied or completed .
 As well the users can connect with each others by sending  and receiving messages . 
 
-if the admin logged in:
+**if the admin logged in:**
 He can do all the features mentioned before  besides these features  (/adduser  /deleteusers and /updateuser ) 
 
 **the temperature:**
@@ -85,7 +85,7 @@ static async updateuser(req, res) {
     }
 
 
- and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) : 
+ **and we did add this code to make sure that the specified user is the only one how can shange the task status ( we used something similar in the send message method , so we can sure the the email was entered in the body is the same email exist on the token ) :** 
 
 `const updateTaskStatus = (req, res) => {`
     `const { taskId, newStatus } = req.body;`
@@ -109,7 +109,7 @@ static async updateuser(req, res) {
 `};`
 
 
-and we been carefull to seperate the application code into multi folders according to the characteristics  ao it will be easier to maintain and more flixable  .
+**and we been carefull to seperate the application code into multi folders according to the characteristics  ao it will be easier to maintain and more flixable  .**
 
 
 
