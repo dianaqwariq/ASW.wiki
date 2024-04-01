@@ -3,7 +3,7 @@
 
 
 
-**        ## We limited the access according to the role ( admin or user) : **
+**We limited the access according to the role ( admin or user) :**
 If the role is user then he is able to reach these CURD operations:   
 /profile functions( /login and /register)
  and all the project functions: includes get all project and manage the feedback (display or add or delete or update),and search for projects by the skills or complexity ( group size) . 
