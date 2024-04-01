@@ -57,7 +57,7 @@ how we handle if a non registed user is trying to access one of our functions:
 
 the provided code offers a secure, flexible, and maintainable approach to authentication within an application. By leveraging JWTs, middleware architecture, environment variables, token expiry, and error handling mechanisms, developers can implement robust authentication solutions that meet modern security standards and best practices.     
 
-**we used the roles . just the admin can delete or update the user . **
+**an example from the code to show how we used the roles. **
 static async updateuser(req, res) {
         const { id } = req.params;
         const { name, email, password, city, location, phone, gender } = req.body;
