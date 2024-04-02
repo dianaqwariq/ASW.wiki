@@ -1,4 +1,4 @@
-**we have 7 main features in our project : ** user API's** , **admin API's**, **projects functions** ,**chat API's**, **task API's** ,**feedback**, **pictures **, **tempreture ( as external API)**
+**we have 7 main features in our project : **user API's** , **admin API's**, **projects functions** ,**chat API's**, **task API's** ,**feedback**, **pictures**, **tempreture ( as external API)**
 
 
 
